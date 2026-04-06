@@ -192,15 +192,7 @@
       text-align:right;margin-top:4px;
     }
 
-    /* item with photo: span full width */
-    .item-card.has-photo{
-      grid-column:1/-1;
-      display:flex;gap:0;padding:0;
-    }
-    .item-card.has-photo .item-thumb{
-      width:120px;min-width:120px;object-fit:cover;display:block;
-    }
-    .item-card.has-photo .item-body{padding:12px 14px;flex:1;}
+    /* media pills hint — no thumbnail in grid */
 
     /* ── MODAL OVERLAY ── */
     .overlay{
@@ -371,25 +363,12 @@ function itemCardHTML(item) {
   const hasPhoto = !!item.image_url
   const hasIG    = !!item.instagram_url
 
-  if (hasPhoto) {
-    return `
-    <div class="item-card has-photo" onclick="openModal('${item.id}')">
-      <img class="item-thumb" src="${item.image_url}" alt="${item.english}" loading="lazy"/>
-      <div class="item-body">
-        <div class="item-top-row">
-          ${vegIconHTML(item.is_veg)}
-          <div class="item-names">
-            <div class="item-bn">${item.bengali}</div>
-            <div class="item-en">${item.english}</div>
-          </div>
-        </div>
-        ${item.description ? `<div class="item-desc">${item.description}</div>` : ''}
-        <div class="item-price-row">${priceHTML}</div>
-        ${item.badge ? `<div class="item-badge-row">${badgeHTML(item)}</div>` : ''}
-        ${hasIG ? `<div class="item-media-row"><span class="ig-pill">📸 Instagram</span></div>` : ''}
-      </div>
-    </div>`
-  }
+  // Media pills — indicate photo/Instagram available in modal (no thumbnail in grid)
+  const mediaPills = (hasPhoto || hasIG) ? `
+    <div class="item-media-row">
+      ${hasPhoto ? `<span class="img-pill">🖼 Photo</span>` : ''}
+      ${hasIG    ? `<span class="ig-pill">📸 Instagram</span>` : ''}
+    </div>` : ''
 
   return `
   <div class="item-card" onclick="openModal('${item.id}')">
@@ -403,7 +382,7 @@ function itemCardHTML(item) {
     ${item.description ? `<div class="item-desc">${item.description}</div>` : ''}
     <div class="item-price-row">${priceHTML}</div>
     ${item.badge ? `<div class="item-badge-row">${badgeHTML(item)}</div>` : ''}
-    ${hasIG ? `<div class="item-media-row"><span class="ig-pill">📸 Instagram</span></div>` : ''}
+    ${mediaPills}
     <div class="tap-hint">tap for details</div>
   </div>`
 }
